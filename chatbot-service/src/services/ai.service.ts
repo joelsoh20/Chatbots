@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import type { ChatCompletionMessageParam } from "openai/resources/chat/completions";
 
 const client = new OpenAI({
   apiKey: process.env.DEEPSEEK_API_KEY,
@@ -13,14 +14,26 @@ Ne prescris aucun médicament.
 Encourage à consulter un professionnel si nécessaire.
 `;
 
-export const generateAIResponse = async (history: any[]) => {
-  const messages = [
-    { role: "system", content: SYSTEM_PROMPT },
-    ...history.map((m) => ({
-      role: m.sender === "assistant" ? "assistant" : "user",
-      content: m.content,
-    })),
-  ];
+type HistoryMessage = {
+  sender: "user" | "assistant";
+  content: string;
+};
+
+export const generateAIResponse = async (
+  history: HistoryMessage[]
+): Promise<string> => {
+
+  const messages: any = [
+  {
+    role: "system",
+    content: SYSTEM_PROMPT,
+  },
+  ...history.map((m) => ({
+    role: m.sender,
+    content: m.content ?? "",
+  })),
+];
+
 
   const completion = await client.chat.completions.create({
     model: "deepseek-chat",
@@ -28,5 +41,5 @@ export const generateAIResponse = async (history: any[]) => {
     temperature: 0.7,
   });
 
-  return completion.choices[0].message.content;
+  return completion.choices?.[0]?.message?.content ?? "";
 };

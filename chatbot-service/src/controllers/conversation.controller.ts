@@ -1,6 +1,26 @@
 import { prisma } from "../lib/prisma.js";
+import type { Request, Response } from "express";
 
-export const startConversation = async (req, res) => {
+/* ============================
+   TYPES
+============================ */
+
+interface StartConversationBody {
+  userId: string;
+}
+
+interface ConversationParams {
+  conversationId: string;
+}
+
+/* ============================
+   CONTROLLERS
+============================ */
+
+export const startConversation = async (
+  req: Request<{}, {}, StartConversationBody>,
+  res: Response
+) => {
   try {
     const { userId } = req.body;
 
@@ -21,6 +41,7 @@ export const startConversation = async (req, res) => {
 
     // Créer nouvelle conversation
     const conversation = await prisma.conversations.create({
+      
       data: {
         user_id: userId,
         is_active: true,
@@ -30,11 +51,14 @@ export const startConversation = async (req, res) => {
     return res.status(201).json(conversation);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Server error" });
+    return res.status(500).json({ error: "Server error" });
   }
 };
 
-export const getConversationMessages = async (req, res) => {
+export const getConversationMessages = async (
+  req: Request<ConversationParams>,
+  res: Response
+) => {
   try {
     const { conversationId } = req.params;
 
@@ -46,11 +70,14 @@ export const getConversationMessages = async (req, res) => {
     return res.status(200).json(messages);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Server error" });
+    return res.status(500).json({ error: "Server error" });
   }
 };
 
-export const closeConversation = async (req, res) => {
+export const closeConversation = async (
+  req: Request<ConversationParams>,
+  res: Response
+) => {
   try {
     const { conversationId } = req.params;
 
@@ -62,6 +89,6 @@ export const closeConversation = async (req, res) => {
     return res.status(200).json({ message: "Conversation closed" });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Server error" });
+    return res.status(500).json({ error: "Server error" });
   }
 };

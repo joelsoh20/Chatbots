@@ -6,6 +6,7 @@ datasource db {
   provider = "postgresql"
 }
 
+
 model child_profiles {
   id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   user_id    String?   @db.Uuid
@@ -79,7 +80,7 @@ model EmergencyLog {
   level     String
   created_at DateTime? @default(now()) @db.Timestamp(6)
 
-  //users users? @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  users users? @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@index([user_id])
 }

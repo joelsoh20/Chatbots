@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import conversationRoutes from "./routes/conversation.routes.js";
-import chatRoutes from "../routes/chat.routes";
+import chatRoutes from "./routes/chat.routes.js";
 import rateLimit from "express-rate-limit";
 //import errorHandler from "./middleware/error.middleware.js"
 
@@ -18,7 +18,7 @@ app.use("/chat", chatRoutes);
 
 app.use("/conversations", conversationRoutes);
 
-app.use(errorHandler);
+//app.use(errorHandler);
 
 
 const limiter = rateLimit({
