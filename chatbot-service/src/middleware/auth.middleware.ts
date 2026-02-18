@@ -1,36 +1,15 @@
 import jwt from "jsonwebtoken";
-import type { Request, Response, NextFunction } from "express";
 
-export const authenticate = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
+export const authMiddleware = (req, res, next) => {
+  const token = req.headers.authorization?.split(" ")[1];
+
+  if (!token) return res.status(401).json({ message: "Unauthorized" });
+
   try {
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader) {
-      return res.status(401).json({ error: "No token provided" });
-    }
-
-    const token = authHeader.split(" ")[1];
-
-    if (!token) {
-      return res.status(401).json({ error: "Invalid token format" });
-    }
-
-    const secret = process.env.JWT_SECRET;
-
-    if (!secret) {
-      throw new Error("JWT_SECRET not defined");
-    }
-
-    const decoded = jwt.verify(token, secret) as any;
-
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded;
-
     next();
-  } catch (error) {
-    return res.status(401).json({ error: "Unauthorized" });
+  } catch {
+    return res.status(401).json({ message: "Invalid token" });
   }
 };
