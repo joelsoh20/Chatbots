@@ -4,6 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 
@@ -70,6 +71,7 @@ model users {
   created_at     DateTime?        @default(now()) @db.Timestamp(6)
   child_profiles child_profiles[]
   conversations  conversations[]
+  emergency_logs EmergencyLog[]   // ← ajoute cette ligne
 }
 
 model EmergencyLog {
