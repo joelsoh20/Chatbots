@@ -1,0 +1,22 @@
+{
+  "name": "MentalAssistantMobile",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "start": "node node_modules/react-native/local-cli/cli.js start"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-navigation/native": "^7.1.28",
+    "@react-navigation/native-stack": "^7.13.0",
+    "axios": "^1.13.5",
+    "nativewind": "^4.2.1",
+    "react-native": "0.84.0",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-screens": "^4.23.0"
+  },
+  "devDependencies": {
+    "@react-native-community/cli": "^20.1.1",
+    "tailwindcss": "^3.4.19"
+  }
+}
